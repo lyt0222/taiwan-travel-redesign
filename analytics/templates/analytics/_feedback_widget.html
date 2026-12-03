@@ -1,0 +1,38 @@
+<!-- Week 10/11 使用者回饋懸浮元件（按讚、倒讚與意見表單） -->
+<div class="fb-widget" id="fb-widget" aria-label="使用者意見回饋">
+  <button type="button" class="fb-fab" id="fb-fab" aria-expanded="false" aria-controls="fb-panel">
+    💬 意見回饋
+  </button>
+
+  <section class="fb-panel" id="fb-panel" hidden>
+    <div class="fb-header">
+      <strong>這個頁面好用嗎？</strong>
+      <button type="button" class="fb-close" id="fb-close" aria-label="關閉回饋視窗">✕</button>
+    </div>
+
+    <div class="fb-votes" role="group" aria-label="按讚或倒讚">
+      <button type="button" class="fb-vote-btn" id="fb-btn-like" data-rating="like">
+        👍 按讚 <span class="fb-count" id="fb-like-count">-</span>
+      </button>
+      <button type="button" class="fb-vote-btn" id="fb-btn-dislike" data-rating="dislike">
+        👎 倒讚 <span class="fb-count" id="fb-dislike-count">-</span>
+      </button>
+    </div>
+
+    <form id="fb-form" class="fb-form">
+      <label class="fb-label" for="fb-nickname">組別／姓名（選填，互訪同學可填寫方便截圖佐證）</label>
+      <input id="fb-nickname" name="nickname" type="text" maxlength="60" placeholder="例如：第 2 組 王小明" class="fb-input">
+
+      <label class="fb-label" for="fb-comment">具體心得或改善建議</label>
+      <textarea id="fb-comment" name="comment" rows="3" maxlength="1000" placeholder="歡迎分享查詢操作、版面閱讀或功能上的建議…" class="fb-textarea"></textarea>
+
+      <button type="submit" class="fb-submit" id="fb-submit">送出回饋</button>
+    </form>
+
+    <div class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></div>
+
+    <div class="fb-footer-link">
+      <a href="/analytics/">查看全站行為統計與回饋紀錄 ↗</a>
+    </div>
+  </section>
+</div>

@@ -6,6 +6,7 @@
   <meta name="description" content="依所在地與旅遊主題尋找臺灣景點，先選地區再出發。">
   <title>{% block title %}臺灣觀光資訊網 Redesign｜旅途之間{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/analytics.css' %}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -59,5 +60,7 @@
   </footer>
   <script src="{% static 'js/site.js' %}"></script>
   {% block scripts %}{% endblock %}
+  {% include "analytics/_feedback_widget.html" %}
+  <script src="{% static 'js/analytics.js' %}" defer></script>
 </body>
 </html>

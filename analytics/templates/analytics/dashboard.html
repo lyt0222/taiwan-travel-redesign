@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}使用者行為統計與回饋｜臺灣觀光資訊網{% endblock %}
+{% block content %}
+<div class="an-head">
+  <div>
+    <h1>使用者行為統計與回饋儀表板</h1>
+    <p class="an-sub">即時讀取 Neon PostgreSQL 雲端資料庫（Week 10／11 事件追蹤與回饋紀錄）</p>
+  </div>
+  <div class="an-actions">
+    <a class="btn btn-outline" href="{% url 'analytics:events_summary' %}" target="_blank">檢視 JSON API</a>
+    <a class="btn btn-outline" href="{% url 'analytics:export_events_csv' %}">匯出行為 CSV</a>
+    <a class="btn btn-primary" href="{% url 'analytics:export_feedback_csv' %}">匯出回饋 CSV</a>
+  </div>
+</div>
+
+<section class="an-kpis">
+  <div class="an-kpi">
+    <span>總行為事件數</span>
+    <strong>{{ summary.total_events }}</strong>
+  </div>
+  <div class="an-kpi">
+    <span>獨立訪客（Session）</span>
+    <strong>{{ summary.total_sessions }}</strong>
+  </div>
+  <div class="an-kpi an-kpi-like">
+    <span>按讚數 👍</span>
+    <strong>{{ summary.feedback_stats.likes }}</strong>
+  </div>
+  <div class="an-kpi an-kpi-dislike">
+    <span>倒讚數 👎（文字意見 {{ summary.feedback_stats.comments_count }} 則）</span>
+    <strong>{{ summary.feedback_stats.dislikes }}</strong>
+  </div>
+</section>
+
+<section class="an-charts">
+  <div class="an-card">
+    <h2>1. 各頁面操作次數</h2>
+    <canvas id="chartPageOps" height="220"></canvas>
+  </div>
+  <div class="an-card">
+    <h2>2. 各功能使用次數</h2>
+    <canvas id="chartFeatureUsage" height="220"></canvas>
+  </div>
+  <div class="an-card">
+    <h2>3. 各頁面平均前景停留時間（秒）</h2>
+    <canvas id="chartPageDwell" height="220"></canvas>
+  </div>
+  <div class="an-card">
+    <h2>4. 使用者回饋統計（按讚 vs 倒讚）</h2>
+    <canvas id="chartFeedback" height="220"></canvas>
+  </div>
+</section>
+
+<section class="an-card an-table-wrap">
+  <h2>最新使用者意見與回饋（最近 30 筆）</h2>
+  {% if summary.recent_feedbacks %}
+  <table class="an-table">
+    <thead>
+      <tr>
+        <th>時間</th>
+        <th>評價</th>
+        <th>填寫者</th>
+        <th>所在頁面</th>
+        <th>意見與改善建議</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fb in summary.recent_feedbacks %}
+      <tr>
+        <td>{{ fb.created_at }}</td>
+        <td><span class="an-badge an-badge-{{ fb.rating }}">{{ fb.rating_label }}</span></td>
+        <td>{{ fb.nickname }}</td>
+        <td>{{ fb.page_group }} <small>({{ fb.page_path }})</small></td>
+        <td>{{ fb.comment|default:"（僅點擊按讚／倒讚）" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="an-empty">目前尚未收到回饋，歡迎點擊右下角「💬 意見回饋」送出第一筆測試紀錄！</p>
+  {% endif %}
+</section>
+
+<section class="an-card an-table-wrap">
+  <h2>最新行為與停留紀錄（Neon 驗證：最近 25 筆）</h2>
+  {% if summary.recent_events %}
+  <table class="an-table">
+    <thead>
+      <tr>
+        <th>時間</th>
+        <th>事件類型</th>
+        <th>頁面路徑</th>
+        <th>操作目標／功能</th>
+        <th>前景停留（秒）</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ev in summary.recent_events %}
+      <tr>
+        <td>{{ ev.created_at }}</td>
+        <td>{{ ev.event_type }}</td>
+        <td><code>{{ ev.page_path }}</code></td>
+        <td>{{ ev.target }}</td>
+        <td>{% if ev.duration_sec %}{{ ev.duration_sec }}s{% else %}-{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="an-empty">尚無行為紀錄，瀏覽幾個頁面後重新整理即可看到資料寫入。</p>
+  {% endif %}
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+(function() {
+  const data = {{ summary_json|safe }};
+  const teal = '#2c7a67';
+  const navy = '#1e3a4c';
+  const amber = '#d97706';
+  const coral = '#dc2626';
+
+  if (typeof Chart === 'undefined') return;
+
+  new Chart(document.getElementById('chartPageOps'), {
+    type: 'bar',
+    data: {
+      labels: data.page_ops.map(x => x.page),
+      datasets: [{ label: '操作次數', data: data.page_ops.map(x => x.count), backgroundColor: teal, borderRadius: 6 }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  new Chart(document.getElementById('chartFeatureUsage'), {
+    type: 'bar',
+    data: {
+      labels: data.feature_usage.map(x => x.label),
+      datasets: [{ label: '使用次數', data: data.feature_usage.map(x => x.count), backgroundColor: navy, borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  new Chart(document.getElementById('chartPageDwell'), {
+    type: 'bar',
+    data: {
+      labels: data.page_dwell.map(x => x.page),
+      datasets: [{ label: '平均停留秒數', data: data.page_dwell.map(x => x.avg_seconds), backgroundColor: amber, borderRadius: 6 }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  new Chart(document.getElementById('chartFeedback'), {
+    type: 'doughnut',
+    data: {
+      labels: ['按讚 👍', '倒讚 👎'],
+      datasets: [{ data: [data.feedback_stats.likes, data.feedback_stats.dislikes], backgroundColor: [teal, coral] }]
+    },
+    options: { responsive: true }
+  });
+})();
+</script>
+{% endblock %}

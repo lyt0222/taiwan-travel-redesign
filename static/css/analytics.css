@@ -1,0 +1,176 @@
+/* Week 10/11 使用者回饋元件與行為統計儀表板樣式 */
+.fb-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  font-family: inherit;
+}
+.fb-fab {
+  background: #2c7a67;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(30, 58, 76, 0.25);
+}
+.fb-fab:hover { background: #236252; }
+
+.fb-panel {
+  position: absolute;
+  right: 0;
+  bottom: 56px;
+  width: min(360px, calc(100vw - 32px));
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  color: #1e293b;
+}
+.fb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+.fb-close {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #64748b;
+}
+.fb-votes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fb-vote-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fb-vote-btn.is-active {
+  border-color: #2c7a67;
+  background: #ecfdf5;
+  color: #065f46;
+}
+.fb-count {
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.8rem;
+}
+.fb-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  color: #334155;
+}
+.fb-input, .fb-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.fb-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #1e3a4c;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fb-submit:hover { background: #142836; }
+.fb-status {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.fb-status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.fb-status-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.fb-footer-link {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  text-align: right;
+  font-size: 0.82rem;
+}
+.fb-footer-link a { color: #2c7a67; text-decoration: none; font-weight: 600; }
+
+/* 行為統計儀表板 (/analytics/) */
+.an-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.an-sub { color: #475569; margin: 4px 0 0; }
+.an-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.an-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.an-kpi {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+.an-kpi span { display: block; font-size: 0.85rem; color: #64748b; }
+.an-kpi strong { display: block; font-size: 1.85rem; color: #1e3a4c; margin-top: 4px; }
+.an-kpi-like strong { color: #2c7a67; }
+.an-kpi-dislike strong { color: #dc2626; }
+.an-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.an-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+.an-card h2 { font-size: 1.05rem; margin: 0 0 12px; color: #1e3a4c; }
+.an-table-wrap { margin-bottom: 20px; overflow-x: auto; }
+.an-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.an-table th, .an-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+.an-table th { background: #f8fafc; color: #334155; font-weight: 700; }
+.an-badge { padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.an-badge-like { background: #dcfce7; color: #166534; }
+.an-badge-dislike { background: #fee2e2; color: #991b1b; }
+.an-empty { color: #64748b; margin: 8px 0; }
